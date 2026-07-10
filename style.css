@@ -1,0 +1,186 @@
+/* ===========================================
+   AI Learning Buddy v4.0
+=========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Main */
+.main .block-container{
+    max-width:950px;
+    padding-top:2rem;
+    padding-bottom:2rem;
+}
+
+/* Header */
+h1{
+    text-align:center;
+    color:#2563eb;
+    font-weight:700;
+}
+
+h2,h3{
+    color:#1e293b;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"]{
+    background:#f8fafc;
+    border-right:1px solid #e5e7eb;
+}
+
+/* Buttons */
+.stButton>button{
+
+    width:100%;
+    border-radius:12px;
+
+    border:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-weight:600;
+
+    height:45px;
+
+    transition:.3s;
+}
+
+.stButton>button:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+}
+
+/* Textbox */
+.stTextInput input{
+
+    border-radius:10px;
+
+    border:1px solid #d1d5db;
+
+}
+
+/* Chat Input */
+[data-testid="stChatInput"]{
+
+    border-radius:12px;
+
+}
+
+/* Chat Messages */
+[data-testid="stChatMessage"]{
+
+    border-radius:15px;
+
+    padding:10px;
+
+    margin-top:8px;
+
+    margin-bottom:8px;
+
+}
+
+/* Assistant */
+[data-testid="stChatMessage"]{
+
+    background:#f8fafc;
+
+}
+
+/* Metric */
+[data-testid="stMetric"]{
+
+    background:white;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+/* Expander */
+.streamlit-expanderHeader{
+
+    font-weight:600;
+
+}
+
+/* Progress */
+.stProgress>div>div{
+
+    background:#2563eb;
+
+}
+
+/* Success */
+.stSuccess{
+
+    border-radius:10px;
+
+}
+
+/* Warning */
+.stWarning{
+
+    border-radius:10px;
+
+}
+
+/* Info */
+.stInfo{
+
+    border-radius:10px;
+
+}
+
+/* Divider */
+hr{
+
+    margin-top:25px;
+
+    margin-bottom:25px;
+
+}
+
+/* Footer */
+.footer{
+
+    text-align:center;
+
+    color:gray;
+
+    padding:20px;
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f1f5f9;
+
+}
