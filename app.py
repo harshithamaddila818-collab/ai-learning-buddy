@@ -82,7 +82,7 @@ def load_topics():
 init_db()
 
 st.set_page_config(
-    page_title="AI Learning Buddy V6",
+    page_title="🚀 LearnMate AI",
     page_icon="🤖",
     layout="wide"
 )
@@ -106,11 +106,12 @@ if "progress" not in st.session_state:
 if "quiz_score" not in st.session_state:
     st.session_state.quiz_score = 0
 if "awaiting_quiz_answer" not in st.session_state:
+    st.session_state.quiz_questions = ""
     st.session_state.awaiting_quiz_answer = False
 
 # --- Sidebar Configuration ---
 with st.sidebar:
-    st.title("🤖 AI Learning Buddy")
+    st.title("🚀 LearnMate AI")
     # APP_INFO in utils.py is a plain markdown string (not a dict),
     # so we just hardcode the version label here instead of the
     # previous dict-lookup that could never actually succeed.
@@ -195,7 +196,7 @@ with st.sidebar:
     st.markdown("**Developer:** Harshitha")
 
 # --- Main Page Layout ---
-st.title("🚀 AI Learning Buddy")
+st.title("🚀 LearnMate AI")
 st.subheader("Learn Step-by-Step with Gemini AI")
 st.write("Welcome to your ultimate interactive companion! Enter any topic below to embark on an adaptive learning experience customized just for you.")
 
@@ -308,6 +309,7 @@ else:
 
             if action_type == "quiz":
                 st.session_state.awaiting_quiz_answer = True
+                st.session_state.quiz_questions = response_output
 
             save_session(st.session_state.topic, st.session_state.difficulty, st.session_state.messages, st.session_state.progress)
             st.rerun()
@@ -322,7 +324,7 @@ else:
             if submit_quiz:
                 if user_quiz_answer.strip():
                     with st.spinner("Analyzing answer sheet metrics..."):
-                        evaluation_prompt_str = evaluate_prompt(st.session_state.topic, user_quiz_answer)
+                        evaluation_prompt_str = evaluate_prompt(st.session_state.topic,st.session_state.quiz_questions, user_quiz_answer)
                         eval_output = generate_response(evaluation_prompt_str)
 
                         st.session_state.messages.append({"role": "user", "content": f"My quiz answer: {user_quiz_answer}"})
@@ -376,7 +378,7 @@ else:
 st.markdown("---")
 footer_html = """
 <div style='text-align: center; color: #7f8c8d; font-size: 0.9em; padding: 10px;'>
-    <p><b>AI Learning Buddy V6</b> | Made with 🐍 Python, ⚡ Streamlit, and ✨ Gemini AI</p>
+    <p><b>🚀 LearnMate AI</b> | Made with 🐍 Python, ⚡ Streamlit, and ✨ Gemini AI</p>
     <p>Developer: 🧑‍💻 <b>Harshitha</b></p>
 </div>
 """

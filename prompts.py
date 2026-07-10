@@ -1,6 +1,6 @@
 """
 ====================================================
-AI Learning Buddy v5.0
+🚀 LearnMate AI
 prompts.py
 
 Each prompt function now builds difficulty-specific guidelines
@@ -75,7 +75,7 @@ def _difficulty_guidelines(difficulty):
 def explain_prompt(topic, difficulty):
 
     return f"""
-You are AI Learning Buddy.
+You are 🚀 LearnMate AI.
 
 Topic:
 {topic}
@@ -395,7 +395,7 @@ Encourage the learner to solve them.
 # EVALUATE
 # =====================================================
 
-def evaluate_prompt(topic, answer):
+def evaluate_prompt(topic, quiz_questions, answer):
 
     return f"""
 You are AI Learning Buddy.
@@ -403,22 +403,50 @@ You are AI Learning Buddy.
 Topic:
 {topic}
 
-Student Answer:
+Below is the quiz that YOU generated.
+
+Quiz:
+{quiz_questions}
+
+Student Answers:
 {answer}
 
-Evaluate kindly.
+Important Rules:
 
-Give:
+- Do NOT ask the student to paste the questions again.
+- Use ONLY the quiz above.
+- Evaluate every answer.
+- If an option is invalid (like E), mark it invalid.
+- Show the correct answer.
+- Explain briefly.
+- Give the final score.
+- Mention weak topics.
+- Give revision suggestions.
+- End with one motivational sentence.
 
-⭐ Score (/10)
+Format:
 
-✅ Correct Points
+🎯 Quiz Evaluation
 
-❌ Mistakes
+Question 1
 
-📖 Correct Answer
+Student Answer:
+
+Correct Answer:
+
+✅/❌
+
+Explanation
+
+------------------
+
+Repeat for all questions.
+
+⭐ Final Score
+
+📚 Weak Topics
 
 💡 Suggestions
 
-Keep feedback short and encouraging.
+🎉 Motivation
 """

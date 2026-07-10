@@ -189,7 +189,7 @@ def get_learning_tips():
 # =====================================================
 
 APP_INFO = """
-## 🤖 AI Learning Buddy
+## 🚀 LearnMate AI
 
 Learn anything with AI.
 
